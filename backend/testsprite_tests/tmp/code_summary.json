@@ -1,0 +1,142 @@
+{
+  "tech_stack": [
+    "JavaScript",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Redis",
+    "Mongoose",
+    "Socket.IO",
+    "Winston",
+    "Joi",
+    "JWT"
+  ],
+  "features": [
+    {
+      "name": "User Authentication",
+      "description": "Handles user registration, login, email verification, password reset, and JWT token issuance.",
+      "files": [
+        "controllers/authController.js",
+        "routes/auth.js",
+        "models/User.js",
+        "middleware/validator.js"
+      ],
+      "api_doc": {
+        "openapi": "3.0.0",
+        "info": { "title": "Auth API", "version": "1.0.0" },
+        "paths": {
+          "/api/auth/register": { "post": { "summary": "Register user", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserRegister" } } } }, "responses": { "201": { "description": "User registered" }, "500": { "description": "Registration error" } } } },
+          "/api/auth/login": { "post": { "summary": "Login user", "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserLogin" } } } }, "responses": { "200": { "description": "Login success" }, "401": { "description": "Invalid credentials" } } } }
+        },
+        "components": {
+          "schemas": {
+            "UserRegister": { "type": "object", "properties": { "firstName": { "type": "string" }, "lastName": { "type": "string" }, "email": { "type": "string" }, "phone": { "type": "string" }, "password": { "type": "string" }, "dateOfBirth": { "type": "string", "format": "date" }, "gender": { "type": "string" }, "address": { "type": "object", "properties": { "street": { "type": "string" }, "city": { "type": "string" }, "state": { "type": "string" }, "country": { "type": "string" }, "zipCode": { "type": "string" } } } } },
+            "UserLogin": { "type": "object", "properties": { "identifier": { "type": "string" }, "password": { "type": "string" } } }
+          }
+        }
+      }
+    },
+    {
+      "name": "User Management",
+      "description": "CRUD operations for user profiles, including updating user info and managing user roles.",
+      "files": [
+        "controllers/userController.js",
+        "routes/users.js",
+        "models/User.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Vehicle Management",
+      "description": "CRUD operations for vehicles, including searching, booking, and managing vehicle details.",
+      "files": [
+        "controllers/vehicleController.js",
+        "routes/vehicles.js",
+        "models/Vehicle.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Booking System",
+      "description": "Handles vehicle bookings, booking history, and booking status updates.",
+      "files": [
+        "controllers/bookingController.js",
+        "routes/bookings.js",
+        "models/Booking.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Payment Processing",
+      "description": "Handles payment creation, verification, and history for bookings.",
+      "files": [
+        "controllers/paymentController.js",
+        "routes/payments.js",
+        "models/Payment.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Promo Codes",
+      "description": "Manages promo code validation and application to bookings.",
+      "files": [
+        "controllers/promoCodeController.js",
+        "routes/promoCodes.js",
+        "models/PromoCode.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Reviews",
+      "description": "Allows users to leave reviews for vehicles and view review history.",
+      "files": [
+        "controllers/reviewController.js",
+        "routes/reviews.js",
+        "models/Review.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Notifications",
+      "description": "Sends notifications to users and admins about booking status and other events.",
+      "files": [
+        "controllers/notificationController.js",
+        "routes/notifications.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "File Uploads",
+      "description": "Handles file uploads for user avatars, vehicle images, and documents.",
+      "files": [
+        "routes/upload.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Admin Panel",
+      "description": "Admin-specific routes and controllers for managing users, vehicles, and bookings.",
+      "files": [
+        "routes/admin.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Error Handling & Logging",
+      "description": "Centralized error handling and logging using custom middleware and Winston logger.",
+      "files": [
+        "middleware/error.js",
+        "middleware/logger.js"
+      ],
+      "api_doc": {}
+    },
+    {
+      "name": "Validation Middleware",
+      "description": "Request validation using Joi schemas for all major endpoints.",
+      "files": [
+        "middleware/validator.js"
+      ],
+      "api_doc": {}
+    }
+  ]
+} 
